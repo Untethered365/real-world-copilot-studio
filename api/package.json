@@ -1,0 +1,7 @@
+{
+  "name": "trek-or-treat-outdoors-api",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "description": "DirectLine token + Dataverse proxy functions for Trek or Treat Outdoors"
+}

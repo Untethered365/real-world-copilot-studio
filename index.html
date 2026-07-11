@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trek or Treat Outdoors — Book your next adventure</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+
+  <!-- Leaflet: activity locations map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Microsoft Bot Framework DirectLine SDK (UMD → window.DirectLine) -->
+  <script defer src="https://unpkg.com/botframework-directlinejs@0.15.5/dist/directline.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Full-bleed outdoor slideshow + darkening backdrop (behind everything) -->
+  <div class="bg-slideshow" id="bgSlideshow" aria-hidden="true"></div>
+  <div class="bg-backdrop" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       Landing page · Trek or Treat Outdoors
+       Marketing content. The AI booking agent lives in the floating
+       widget below and is opened via the .js-open-chat buttons.
+       ============================================================ -->
+  <div class="landing">
+    <!-- Nav -->
+    <header class="site-nav" id="siteNav">
+      <a class="site-brand" href="#top" aria-label="Trek or Treat Outdoors home">
+        <img class="site-brand-mark" src="./assets/logo.svg" alt="" />
+        <span class="site-brand-name">Trek or Treat <span>Outdoors</span></span>
+      </a>
+      <nav class="site-links" aria-label="Primary">
+        <a href="#activities">Activities</a>
+        <a href="#why">Why us</a>
+        <a href="#how">How it works</a>
+        <a href="#stories">Stories</a>
+      </nav>
+      <button class="btn btn-primary js-open-chat" type="button">Book an activity</button>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-inner">
+        <span class="eyebrow">Guided outdoor experiences · since 2015</span>
+        <h1 class="hero-title">Book your next<br />adventure outside.</h1>
+        <p class="hero-sub">
+          From sunrise summit hikes to sea-cave kayak runs, Trek or Treat Outdoors
+          books small-group, expert-led activities near you. Tell our booking agent
+          what you're in the mood for — we'll find the slot and lock it in.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg js-open-chat" type="button">Find an activity — it's free</button>
+          <a class="btn btn-ghost btn-lg" href="#activities">Browse activities</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>8k+</dt><dd>bookings made</dd></div>
+          <div><dt>140+</dt><dd>guided activities</dd></div>
+          <div><dt>4.9★</dt><dd>adventurer rating</dd></div>
+        </dl>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">Scroll to explore</div>
+    </section>
+
+    <!-- Content sits on a solid panel so the fixed slideshow stays in the hero -->
+    <div class="landing-body">
+      <!-- Activities -->
+      <section class="section" id="activities">
+        <div class="section-head">
+          <span class="kicker">Featured activities</span>
+          <h2>What will you get out and do?</h2>
+          <p>A taste of what our guides run every week. Ask the agent about dates, group size and price.</p>
+        </div>
+        <div class="dest-grid">
+          <article class="dest-card">
+            <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="dest-body">
+              <div class="dest-row"><h3>Sunrise Summit Hike</h3><span class="dest-price">from €45</span></div>
+              <p>5 hrs · moderate · small group · headtorch trek to a ridge-top sunrise.</p>
+              <span class="dest-tag">Hiking</span><span class="dest-tag">Small group</span>
+            </div>
+          </article>
+          <article class="dest-card">
+            <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="dest-body">
+              <div class="dest-row"><h3>Sea-Cave Kayaking</h3><span class="dest-price">from €60</span></div>
+              <p>3 hrs · easy · all gear included · paddle hidden coves and caves.</p>
+              <span class="dest-tag">Kayaking</span><span class="dest-tag">Coastal</span>
+            </div>
+          </article>
+          <article class="dest-card">
+            <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1522163182402-834f871fd851?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="dest-body">
+              <div class="dest-row"><h3>Via Ferrata Climb</h3><span class="dest-price">from €85</span></div>
+              <p>6 hrs · hard · certified guide · cabled cliff route with big exposure.</p>
+              <span class="dest-tag">Climbing</span><span class="dest-tag">Advanced</span>
+            </div>
+          </article>
+          <article class="dest-card">
+            <div class="dest-img" style="background-image:url('https://images.unsplash.com/photo-1502786129293-79981df4e689?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="dest-body">
+              <div class="dest-row"><h3>Forest Gravel Ride</h3><span class="dest-price">from €40</span></div>
+              <p>4 hrs · moderate · e-bikes available · flowing gravel through old pine.</p>
+              <span class="dest-tag">Cycling</span><span class="dest-tag">Family-friendly</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Why us -->
+      <section class="section" id="why">
+        <div class="section-head">
+          <span class="kicker">Why Trek or Treat</span>
+          <h2>Great days out, zero faff.</h2>
+        </div>
+        <div class="feature-grid">
+          <div class="feature">
+            <div class="feature-ico">🧭</div>
+            <h3>Matched to you</h3>
+            <p>No generic tours. The agent matches activities to your level, dates and group size.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">🥾</div>
+            <h3>Local certified guides</h3>
+            <p>Every session is run by vetted guides who know the terrain and the conditions.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">💬</div>
+            <h3>24/7 booking agent</h3>
+            <p>Our AI agent checks live availability and confirms your spot on the spot — any hour.</p>
+          </div>
+          <div class="feature">
+            <div class="feature-ico">🛟</div>
+            <h3>Flexible &amp; covered</h3>
+            <p>Free date changes up to 48 hours out, and weather-cancellation cover included.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how">
+        <div class="section-head">
+          <span class="kicker">How it works</span>
+          <h2>Three steps to your next adventure.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Tell us the vibe</h3>
+            <p>Chat with the agent about the activity, date and how many of you are coming.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>We check availability</h3>
+            <p>The agent pulls live sessions, shows them on the map and gives a clear price.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Confirm &amp; go</h3>
+            <p>Book in a tap. Your confirmation and meeting point land in the booking panel.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section" id="stories">
+        <div class="section-head">
+          <span class="kicker">Adventurer stories</span>
+          <h2>Loved by 8,000+ explorers.</h2>
+        </div>
+        <div class="quote-grid">
+          <figure class="quote">
+            <blockquote>"Booked a sunrise hike for six of us in one chat. The map showed the exact trailhead — perfect."</blockquote>
+            <figcaption>— Marta R., Lisbon</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>"Asked for something for a nervous first-timer and it found the ideal easy kayak run. Spot on."</blockquote>
+            <figcaption>— Devin K., Austin</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>"Rain rolled in, the agent rebooked us for the next dry slot in seconds. Genuinely effortless."</blockquote>
+            <figcaption>— Priya S., Manchester</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- CTA band -->
+      <section class="cta-band">
+        <h2>Ready to get outside?</h2>
+        <p>Our booking agent is online now. Ask about any activity, date or group — and watch your day take shape.</p>
+        <button class="btn btn-primary btn-lg js-open-chat" type="button">Chat with our booking agent</button>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-footer">
+        <div class="footer-cols">
+          <div class="footer-brand">
+            <a class="site-brand" href="#top">
+              <img class="site-brand-mark" src="./assets/logo.svg" alt="" />
+              <span class="site-brand-name">Trek or Treat <span>Outdoors</span></span>
+            </a>
+            <p>Book your next adventure outside. Guided, small-group activities for the curious.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="#activities">Activities</a>
+            <a href="#how">How it works</a>
+            <a href="#stories">Adventurer stories</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#why">About us</a>
+            <a href="#top">Careers</a>
+            <a href="#top">Press</a>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <button class="footer-link js-open-chat" type="button">Talk to the agent</button>
+            <a href="#top">Help center</a>
+            <a href="#top">Weather cover</a>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>© 2026 Trek or Treat Outdoors. A demo brand.</span>
+          <span>Made for the outdoors 🏕️</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Floating assistant: chat window (left half) + panel dock (right half) -->
+  <div class="assistant" id="assistant">
+    <section class="chat-window" id="chatWindow" aria-label="Trek or Treat Outdoors booking agent">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="./assets/logo.svg" alt="Trek or Treat Outdoors" />
+          <span class="brand-name">Trek or Treat Outdoors</span>
+        </div>
+        <div class="status-pills">
+          <button id="showMapButton" class="panel-toggle hidden" aria-label="Show map" title="Show map">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path fill="currentColor"
+                d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z" />
+            </svg>
+            <span>Map</span>
+          </button>
+          <button id="showActivitiesButton" class="panel-toggle hidden" aria-label="Show activities" title="Show activities">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path fill="currentColor" d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z" />
+            </svg>
+            <span>Activities</span>
+          </button>
+          <button id="showBookingButton" class="panel-toggle hidden" aria-label="Show booking" title="Show booking">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+              <path fill="currentColor"
+                d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 18H5V9h14v12zm0-14H5V5h14v2z" />
+            </svg>
+            <span>Booking</span>
+          </button>
+          <span id="connectionStatus" class="pill pill-muted">Connecting…</span>
+        </div>
+      </header>
+
+      <main class="chat" id="chat" aria-live="polite"></main>
+
+      <footer class="composer">
+        <form id="composeForm" class="compose">
+          <input id="composeInput" type="text" autocomplete="off"
+            placeholder="What do you fancy? Ask about an activity, date, group size…"
+            aria-label="Type your message" />
+          <button type="submit" class="send" aria-label="Send">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor"
+                d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a1 1 0 0 0-1.39 1.16L4 11l9 1-9 1-1.99 6.24a1 1 0 0 0 1.39 1.16z" />
+            </svg>
+          </button>
+        </form>
+      </footer>
+    </section>
+
+    <div class="panel-dock" id="layout">
+      <aside class="side-panel map-panel" id="mapPanel" aria-label="Activities on map">
+        <button class="map-reset" id="mapReset" aria-label="Reset map to default" title="Reset map to default">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path fill="currentColor"
+              d="M12 5V2L8 6l4 4V7c3.31 0 6 2.69 6 6a6 6 0 0 1-6 6 6 6 0 0 1-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" />
+          </svg>
+          <span>Reset</span>
+        </button>
+        <button class="panel-close" id="mapClose" aria-label="Close map" title="Close map">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor"
+              d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+        <div id="activityMap" class="hotel-map"></div>
+      </aside>
+
+      <aside class="side-panel activities-panel" id="activitiesPanel" aria-label="Activities catalog">
+        <button class="panel-close" id="activitiesClose" aria-label="Close activities" title="Close activities">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor"
+              d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+        <div id="activitiesContent" class="activities-content"></div>
+      </aside>
+
+      <aside class="side-panel booking-panel" id="bookingPanel" aria-label="Booking details">
+        <button class="panel-close" id="bookingClose" aria-label="Close booking" title="Close booking">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor"
+              d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+        <div id="bookingContent" class="booking-content"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Floating launcher: opens/closes the assistant. -->
+  <button class="launcher" id="launcher" aria-label="Open Trek or Treat Outdoors booking agent" aria-expanded="false" title="Chat with our booking agent">
+    <span class="launcher-pulse" aria-hidden="true"></span>
+    <img class="launcher-logo" src="./assets/logo.svg" alt="" aria-hidden="true" />
+    <svg class="launcher-close" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor"
+        d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+    </svg>
+  </button>
+
+  <!-- Config: edit before deploying. -->
+  <script>
+    window.AppConfig = {
+      // Endpoint that mints a short-lived DirectLine token. Keep the long-lived
+      // bot secret in the function's app settings only.
+      directLineTokenUrl: "/api/directline/token",
+
+      // Stable id used for the "from" field of activities the website sends.
+      userId: "web-user",
+      userName: "Guest"
+    };
+  </script>
+  <script src="./directline.js" defer></script>
+  <script src="./ui-event-bridge.js" defer></script>
+  <script src="./markdown.js" defer></script>
+  <script src="./dataverse-client.js" defer></script>
+  <script src="./panel-switcher.js" defer></script>
+  <script src="./activity-map.js" defer></script>
+  <script src="./activities-panel.js" defer></script>
+  <script src="./booking-panel.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./bg-slideshow.js" defer></script>
+  <script src="./launcher.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,17 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "",
+
+    "//directline": "Long-lived bot secret from Copilot Studio > Channels > Direct Line. NEVER ship to the browser; /api/directline/token exchanges it for a short-lived token.",
+    "DIRECTLINE_SECRET": "<your-directline-secret>",
+
+    "//dataverse": "Dataverse environment + Entra service principal, used by the dataverse-* functions.",
+    "DATAVERSE_URL": "https://YOUR-ORG.crm4.dynamics.com",
+    "ENTRA_TENANT_ID": "<tenant-guid>",
+    "ENTRA_CLIENT_ID": "<app-registration-client-id>",
+    "ENTRA_CLIENT_SECRET": "<app-registration-client-secret>"
+  },
+  "ConnectionStrings": {}
+}

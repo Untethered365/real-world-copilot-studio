@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Azure Functions local settings (secrets!)
+api/local.settings.json
+
+# SWA CLI
+.swa/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*.local
+
+# Local Claude Code settings (per-user)
+.claude/settings.local.json
